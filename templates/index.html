@@ -8,19 +8,41 @@
 </head>
 <body>
   <main>
-    <h1>NeuroScan AI</h1>
-    <p>Klasifikasi tumor otak dari citra MRI</p>
+    <header>
+      <span class="badge">MobileNetV2 Fine-tuning</span>
+      <h1>NeuroScan <span>AI</span></h1>
+      <p>Klasifikasi tumor otak dari citra MRI</p>
+    </header>
 
-    <form id="form">
-      <label for="file">Pilih gambar MRI (JPG atau PNG)</label>
-      <input type="file" id="file" name="file" accept="image/png, image/jpeg" required>
-      <img id="preview" alt="Pratinjau gambar MRI" hidden>
-      <button type="submit">Analisis</button>
-    </form>
+    <div class="grid">
+      <form id="form" class="card">
+        <label id="dropzone" class="dropzone" for="file">
+          <input type="file" id="file" name="file" accept="image/png, image/jpeg">
+          <span id="hint">
+            <strong>Klik atau seret gambar ke sini</strong>
+            <small>JPG atau PNG, maksimal 4 MB</small>
+          </span>
+          <img id="preview" alt="Pratinjau gambar MRI" hidden>
+        </label>
+        <p id="filename" class="filename"></p>
+        <button type="submit" id="submit" disabled>Analisis</button>
+      </form>
 
-    <section id="result" aria-live="polite"></section>
+      <section id="result" class="card" aria-live="polite">
+        <p class="empty">Hasil analisis akan muncul di sini.</p>
+      </section>
+    </div>
 
-    <p class="note">Prototipe edukasi, bukan alat diagnosis medis.</p>
+    <h2>Kelas yang dikenali</h2>
+    <div class="classes">
+      <article><h3>Glioma</h3><p>Tumor yang berasal dari sel glial, yaitu sel pendukung saraf.</p></article>
+      <article><h3>Meningioma</h3><p>Tumor yang tumbuh dari selaput pelindung otak.</p></article>
+      <article><h3>Pituitary</h3><p>Tumor pada kelenjar hipofisis di dasar otak.</p></article>
+      <article><h3>Tanpa tumor</h3><p>Citra yang tidak menunjukkan ketiga jenis tumor di atas.</p></article>
+    </div>
+
+    <p class="info">Akurasi pada data uji: <strong>87,45%</strong> (773 gambar)</p>
+    <p class="note">Prototipe edukasi, bukan alat diagnosis medis. Konsultasikan hasil MRI dengan dokter.</p>
   </main>
   <script src="{{ url_for('static', filename='script.js') }}"></script>
 </body>
