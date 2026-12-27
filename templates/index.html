@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NeuroScan AI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main>
+    <h1>NeuroScan AI</h1>
+    <p>Klasifikasi tumor otak dari citra MRI</p>
+
+    <form id="form">
+      <label for="file">Pilih gambar MRI (JPG atau PNG)</label>
+      <input type="file" id="file" name="file" accept="image/png, image/jpeg" required>
+      <img id="preview" alt="Pratinjau gambar MRI" hidden>
+      <button type="submit">Analisis</button>
+    </form>
+
+    <section id="result" aria-live="polite"></section>
+
+    <p class="note">Prototipe edukasi, bukan alat diagnosis medis.</p>
+  </main>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
